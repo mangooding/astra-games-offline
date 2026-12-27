@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="description" content="离线浏览 42 款网页游戏。内含 Mossmere 4.5 无声离线版，其他游戏提供原站入口。">
+  <title>Astra 游戏库 · 离线目录</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310a37f'/%3E%3Cpath fill='white' d='M11 8v16l13-8z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="covers.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1 aria-live="polite" aria-atomic="true">Astra 可玩游戏库 <span id="count">42</span> 款</h1>
+    <p class="intro">随时翻阅游戏目录，按名称、类型或作者查找下一款游戏</p>
+    <div class="stats">
+      <span><b id="total">42</b>已收录</span>
+      <span><b id="offline">1</b>离线可玩</span>
+      <span><b id="online">41</b>需要联网</span>
+    </div>
+  </header>
+
+  <main>
+    <p class="notice"><strong>离线游玩</strong>　下载并解压完整目录后，打开 index.html 即可。内含《Mossmere》4.5 无声版，建议使用支持 WebGL 2 的电脑浏览器。其他游戏会在新标签页打开原站，需要联网。</p>
+    <div class="controls" role="search" aria-label="查找游戏">
+      <input id="query" type="search" placeholder="搜游戏名 / 类型 / 作者…" aria-label="搜游戏名、类型或作者" aria-controls="games" autocomplete="off" spellcheck="false">
+      <div id="filters" role="group" aria-label="游戏分类"></div>
+    </div>
+    <section id="games" aria-label="游戏列表"></section>
+    <p id="empty" hidden>没有匹配的游戏，换个词试试</p>
+    <noscript>请开启浏览器的 JavaScript 来查看游戏目录。</noscript>
+  </main>
+
+  <footer>
+    <p>条目参考 <a href="https://fucheng830.github.io/astra-games/" target="_blank" rel="noopener noreferrer">Astra 可玩游戏库</a> · 封面为原创示意图</p>
+    <p>游戏版权归各自作者所有 · <a href="https://github.com/mangooding/astra-games-offline" target="_blank" rel="noopener noreferrer">GitHub 项目</a> · <a href="games/mossmere/third-party-notices.txt">第三方许可</a></p>
+  </footer>
+
+  <template id="card">
+    <article>
+      <div class="cover">
+        <span class="badge" hidden>官方托管</span>
+      </div>
+      <h2><span class="icon" aria-hidden="true"></span> <span class="title"></span></h2>
+      <p class="description"></p>
+      <span class="category"></span>
+      <a class="play" target="_blank" rel="noopener noreferrer">▶ 直接开玩</a>
+      <p class="credit"><span class="host"></span></p>
+    </article>
+  </template>
+</body>
+</html>
