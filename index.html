@@ -18,11 +18,14 @@
   <script defer src="covers.js"></script>
   <script defer src="app.js"></script>
   <script defer src="showcase.js"></script>
+  <script defer src="offline.js"></script>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
     <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.6c0-1.2 1.3-1.9 2.3-1.3l12.1 7.4c1 .6 1 2 0 2.6L8.3 20.7A1.5 1.5 0 0 1 6 19.4z"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M20.8 4.9a5.65 5.65 0 0 0-8 0l-.8.85-.8-.85A5.65 5.65 0 1 0 3.2 13l8.8 8 8.8-8a5.65 5.65 0 0 0 0-8.1Z"/></symbol>
+    <symbol id="device" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="14" rx="2"/><path d="M8 21h8m-4-3v3M8.5 10.5l2.4 2.4 4.8-4.8"/></symbol>
     <symbol id="arr" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
     <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
     <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -56,13 +59,18 @@
         <div class="lead">
           <p class="kicker"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>开源网页游戏目录</p>
           <h1 id="brand-title">Astra 游戏库</h1>
-          <p class="summary">离线查找 42 款浏览器游戏。<br>下载后，断网也能游览 Mossmere 的微缩小镇。</p>
+          <p class="summary">收藏与查找 42 款网页游戏，其中 41 款需联网。<br>离线也能游览 Mossmere 4.5 的微缩小镇，英文无声版。</p>
           <div class="actions">
             <a class="cta primary zip" href="https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip"><svg class="i" aria-hidden="true"><use href="#download"/></svg>下载离线包</a>
             <a class="cta secondary try" href="games/mossmere/index.html?play=1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>试玩 Mossmere</span></a>
             <a class="cta secondary browse" href="#library" hidden><svg class="i" aria-hidden="true"><use href="#grid"/></svg>浏览目录</a>
           </div>
-          <p class="spec">Mossmere 4.5 英文无声版 <span>·</span> 其余 41 款需联网</p>
+          <div class="spec">
+            <button id="quick-save" type="button" hidden>
+              <svg class="i" aria-hidden="true"><use href="#device"/></svg><span>保存到浏览器</span>
+            </button>
+            <span id="save-info" role="status">解压 ZIP 后打开 index.html 即可离线使用</span>
+          </div>
         </div>
         <div class="gallery-tools" role="group" aria-label="Mossmere 游戏画面">
           <button id="expand" type="button" aria-label="放大游戏画面" aria-haspopup="dialog">
@@ -77,6 +85,9 @@
     <section class="wrap shelf" id="library" aria-labelledby="library-title">
       <div class="shelf-heading">
         <h2 id="library-title">游戏目录 <span class="number" aria-live="polite" aria-atomic="true"><span id="count">42</span> 款</span></h2>
+        <button id="favorites" type="button" aria-pressed="false" aria-controls="games" aria-label="只看收藏">
+          <svg class="i" aria-hidden="true"><use href="#heart"/></svg>我的收藏 <span id="fav-count">0</span>
+        </button>
         <label class="search">
           <svg class="i" aria-hidden="true"><use href="#search"/></svg>
           <input id="query" type="search" placeholder="搜索游戏、类型或作者" aria-label="搜索游戏、类型或作者" aria-controls="games" autocomplete="off" spellcheck="false">
@@ -84,6 +95,7 @@
         </label>
       </div>
       <div id="filters" role="group" aria-label="游戏分类"></div>
+      <p id="storage-note" role="status" hidden>浏览器未开放本地存储，收藏仅在本次打开期间有效。</p>
       <div id="games"></div>
       <div id="empty" hidden><p>没有匹配的游戏</p><button type="button" id="reset">清除搜索和筛选</button></div>
       <noscript>请开启 JavaScript 查看目录，也可以直接点击上方按钮进入 Mossmere。</noscript>
@@ -97,7 +109,10 @@
 
   <template id="card">
     <article>
-      <div class="cover"><span class="badge" hidden>官方托管</span></div>
+      <div class="cover">
+        <button type="button" class="favorite" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#heart"/></svg></button>
+        <span class="badge" hidden>官方托管</span>
+      </div>
       <div class="details">
         <h3 class="title"></h3>
         <p class="description"></p>
@@ -110,6 +125,20 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <button type="button" class="round close" aria-label="关闭指南" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
     <h2 id="guide-title">离线指南</h2>
+    <section id="browser-pack" hidden>
+      <h3>保存在此浏览器</h3>
+      <p id="pack-status" role="status"></p>
+      <div class="pack-buttons">
+        <button type="button" id="save-pack">保存到浏览器</button>
+        <button type="button" id="remove-pack" hidden>移除离线包</button>
+      </div>
+      <div id="remove-check" hidden>
+        <p>只移除本项目的离线副本，保留收藏和城镇存档。</p>
+        <button type="button" id="cancel-remove">取消</button>
+        <button type="button" id="confirm-remove">确认移除</button>
+      </div>
+    </section>
+    <h3 class="zip-title">使用 ZIP 文件</h3>
     <ol>
       <li>下载并解压整个 ZIP 文件，保留文件夹结构。</li>
       <li>用浏览器打开最外层的 <code>index.html</code>，即可离线浏览和搜索全部 42 款游戏。</li>

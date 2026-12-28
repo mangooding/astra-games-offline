@@ -2,17 +2,27 @@
 
 **[项目主页](https://mangooding.github.io/astra-games-offline/)　·　[试玩 Mossmere](https://mangooding.github.io/astra-games-offline/games/mossmere/index.html?play=1)　·　[下载离线包](https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip)**
 
-按名称、类型或作者搜索 42 款网页游戏。下载后可离线浏览全部条目，断网游玩《Mossmere》。其余 41 款提供原站链接，游玩时需要联网。
+按名称、类型或作者搜索 42 款网页游戏，点击封面上的爱心即可收藏。保存后可离线浏览全部条目，断网游玩《Mossmere》。其余 41 款提供原站链接，游玩时需要联网。
 
 [![Astra 游戏库首页，展示 Mossmere 的月夜山谷和游戏目录](assets/preview.jpg)](https://mangooding.github.io/astra-games-offline/)
 
-## 开始玩
+## 保存到浏览器
+
+打开[项目主页](https://mangooding.github.io/astra-games-offline/)，点击「保存到浏览器」。等页面显示保存成功，就能用同一浏览器打开同一网址，断网查找游戏和游玩《Mossmere》。建议把网址加入书签。
+
+浏览器副本约占 35 MB，只有主动点击后才会下载完整游戏。通过「离线指南」可以更新或移除副本。移除副本会保留收藏和城镇存档。浏览器可能在空间不足时清理缓存，需要长期保留时请下载 ZIP。
+
+## 下载到电脑
 
 1. [下载 ZIP](https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip)，把整个文件夹解压到电脑上。
 2. 用浏览器打开最外层的 `index.html`。浏览目录不需要安装依赖或启动服务器。
 3. 点击「离线玩 Mossmere」进入城镇，或按 `/` 聚焦搜索框。其他卡片的「前往原站」会在新标签页访问各自的网站。
 
-### Mossmere · A Living Miniature
+## 我的收藏
+
+「我的收藏」可以和搜索、分类叠加使用。再次点击爱心可取消收藏。收藏只保存在当前浏览器的本地存储中，在线版和解压版各自独立。浏览器限制本地存储时，收藏仅在当前页面有效。
+
+## Mossmere · A Living Miniature
 
 这是 Ethan Mollick 制作的微缩城镇模拟游戏。随包提供 **4.5.0 英文无声版**，包含 99 张图鉴。建议使用支持 WebGL 2 的桌面浏览器并开启硬件加速。
 

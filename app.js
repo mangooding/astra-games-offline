@@ -8,9 +8,46 @@
   const query = document.querySelector('#query');
   const count = document.querySelector('#count');
   const empty = document.querySelector('#empty');
+  const favorites = document.querySelector('#favorites');
+  const favoriteCount = document.querySelector('#fav-count');
+  const bookmarkKey = 'astra-games-offline:favorites:v1';
+  const known = new Set(games.map(game => game.url));
+  let favoritesOnly = false;
+  let bookmarks = readBookmarks();
   let selected = categories[0];
 
   const offline = location.protocol === 'file:';
+
+  function readBookmarks() {
+    try {
+      const urls = JSON.parse(localStorage.getItem(bookmarkKey) || '[]');
+      if (Array.isArray(urls)) return new Set(urls.filter(url => known.has(url)));
+    } catch {
+      document.querySelector('#storage-note').hidden = false;
+    }
+    return new Set();
+  }
+
+  function updateBookmarks() {
+    favoriteCount.textContent = bookmarks.size;
+    for (const {url, favorite} of cards) {
+      const marked = bookmarks.has(url);
+      favorite.setAttribute('aria-pressed', String(marked));
+      favorite.title = marked ? '取消收藏' : '加入收藏';
+    }
+    filterGames();
+  }
+
+  function toggleBookmark(url) {
+    if (bookmarks.has(url)) bookmarks.delete(url);
+    else bookmarks.add(url);
+    try {
+      localStorage.setItem(bookmarkKey, JSON.stringify([...bookmarks]));
+    } catch {
+      document.querySelector('#storage-note').hidden = false;
+    }
+    updateBookmarks();
+  }
 
   function creditLink(row, url, label, title) {
     const link = document.createElement('a');
@@ -51,9 +88,15 @@
 
   const cards = games.map((game, index) => {
     const card = makeCard(game, index);
+    const favorite = card.querySelector('.favorite');
+    favorite.setAttribute('aria-label', '收藏 ' + game.title);
+    favorite.addEventListener('click', () => {
+      toggleBookmark(game.url);
+      if (card.hidden) favorites.focus({preventScroll:true});
+    });
     const access = game.local ? '离线可玩 本地' : '需联网';
     const text = normalize([game.title, game.category, game.author, game.description, access].join(' '));
-    return { card, category: game.category, text, local: Boolean(game.local) };
+    return { card, category: game.category, text, local: Boolean(game.local), url: game.url, favorite };
   });
   cards.sort((a, b) => Number(b.local) - Number(a.local));
   list.append(...cards.map(entry => entry.card));
@@ -61,14 +104,22 @@
   function filterGames() {
     const words = normalize(query.value).split(/\s+/);
     let matches = 0;
-    for (const {card, category, text, local} of cards) {
+    for (const {card, category, text, local, url} of cards) {
       const visible = (selected === '全部' || category === selected || (local && selected === localFilter))
+        && (!favoritesOnly || bookmarks.has(url))
         && words.every(word => text.includes(word));
       card.hidden = !visible;
       if (visible) matches++;
     }
     count.textContent = matches;
     empty.hidden = matches !== 0;
+    if (!matches) {
+      const noFavorites = favoritesOnly && bookmarks.size === 0;
+      empty.querySelector('p').textContent = noFavorites
+        ? '还没有收藏。点击游戏封面上的爱心即可收藏。'
+        : favoritesOnly ? '收藏中没有符合当前筛选条件的游戏' : '没有匹配的游戏';
+      empty.querySelector('button').textContent = noFavorites ? '浏览全部游戏' : '清除搜索和筛选';
+    }
   }
 
   for (const category of categories) {
@@ -87,11 +138,26 @@
   }
 
   query.addEventListener('input', filterGames);
+  favorites.addEventListener('click', () => {
+    favoritesOnly = !favoritesOnly;
+    favorites.setAttribute('aria-pressed', String(favoritesOnly));
+    filterGames();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== bookmarkKey && event.key !== null) return;
+    bookmarks = readBookmarks();
+    updateBookmarks();
+  });
   document.querySelector('#reset').addEventListener('click', () => {
     query.value = '';
+    favoritesOnly = false;
+    favorites.setAttribute('aria-pressed', 'false');
     filters.firstElementChild.click();
     query.focus();
   });
-  window.addEventListener('pageshow', filterGames);
-  filterGames();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && document.querySelector('#storage-note').hidden) bookmarks = readBookmarks();
+    updateBookmarks();
+  });
+  updateBookmarks();
 })();
