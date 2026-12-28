@@ -3,53 +3,136 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0f14">
-  <meta name="description" content="离线浏览 42 款网页游戏。内含 Mossmere 4.5 无声离线版，其他游戏提供原站入口。">
-  <title>Astra 游戏库 · 离线目录</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310a37f'/%3E%3Cpath fill='white' d='M11 8v16l13-8z'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0f17">
+  <meta name="description" content="浏览 42 款网页游戏，在线试玩 Mossmere 或下载离线包。内含微缩城镇模拟游戏 Mossmere 4.5 英文无声版，另有 41 个原站链接。">
+  <meta property="og:title" content="Astra 游戏库">
+  <meta property="og:description" content="42 款网页游戏，随时查找。试玩微缩小镇 Mossmere，或带走一份离线游戏库。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mangooding.github.io/astra-games-offline/">
+  <meta property="og:image" content="https://mangooding.github.io/astra-games-offline/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Astra 游戏库 · 42 款浏览器游戏与 Mossmere 离线版</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script defer src="catalog.js"></script>
   <script defer src="covers.js"></script>
   <script defer src="app.js"></script>
+  <script defer src="showcase.js"></script>
 </head>
-<body>
-  <header>
-    <h1 aria-live="polite" aria-atomic="true">Astra 可玩游戏库 <span id="count">42</span> 款</h1>
-    <p class="intro">随时翻阅游戏目录，按名称、类型或作者查找下一款游戏</p>
-    <div class="stats">
-      <span><b id="total">42</b>已收录</span>
-      <span><b id="offline">1</b>离线可玩</span>
-      <span><b id="online">41</b>需要联网</span>
-    </div>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.6c0-1.2 1.3-1.9 2.3-1.3l12.1 7.4c1 .6 1 2 0 2.6L8.3 20.7A1.5 1.5 0 0 1 6 19.4z"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="max" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M8 5.5h8c3 0 4 2 5.4 9.6.9 5.3-2.7 5.7-6 1H8.6c-3.3 4.7-6.9 4.3-6-1C4 7.5 5 5.5 8 5.5Z"/><path d="M6 11h4m-2-2v4m7-1h.1M18 10h.1"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.09 1.77 1.2 1.77 1.2 1.04 1.78 2.72 1.27 3.38.97.1-.76.41-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.13-.12-.29-.52-1.47.12-3.08 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.61.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+
+  <header class="wrap mast">
+    <a class="brand" href="#top" aria-label="Astra 游戏库首页"><img src="assets/mark.svg" width="34" height="34" alt="">Astra</a>
+    <nav aria-label="主导航">
+      <a href="#library">游戏目录</a>
+      <button type="button" id="guide-open" aria-haspopup="dialog">离线指南</button>
+      <a class="repo" href="https://github.com/mangooding/astra-games-offline" target="_blank" rel="noopener noreferrer" aria-label="GitHub 项目仓库">
+        <svg class="i" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span><svg class="i out" aria-hidden="true"><use href="#arr"/></svg>
+      </a>
+    </nav>
   </header>
 
   <main>
-    <p class="notice"><strong>离线游玩</strong>　下载并解压完整目录后，打开 index.html 即可。内含《Mossmere》4.5 无声版，建议使用支持 WebGL 2 的电脑浏览器。其他游戏会在新标签页打开原站，需要联网。</p>
-    <div class="controls" role="search" aria-label="查找游戏">
-      <input id="query" type="search" placeholder="搜游戏名 / 类型 / 作者…" aria-label="搜游戏名、类型或作者" aria-controls="games" autocomplete="off" spellcheck="false">
+    <section class="hero" aria-labelledby="brand-title">
+      <div class="scenes">
+        <img src="assets/aurora.webp" alt="月光下的山谷小镇，灯光映亮城堡和风车" data-label="山谷月夜" fetchpriority="high">
+        <img src="assets/town.jpg" alt="春日的城堡、集市与瀑布，一头巨鲸浮在山间" data-label="春日集市" hidden>
+        <img src="assets/winter.webp" alt="大雪覆盖山林与尖顶城堡，飞龙从村庄上空掠过" data-label="冬日城堡" hidden>
+      </div>
+      <div class="wrap stage">
+        <div class="lead">
+          <p class="kicker"><svg class="i" aria-hidden="true"><use href="#pad"/></svg>开源网页游戏目录</p>
+          <h1 id="brand-title">Astra 游戏库</h1>
+          <p class="summary">离线查找 42 款浏览器游戏。<br>下载后，断网也能游览 Mossmere 的微缩小镇。</p>
+          <div class="actions">
+            <a class="cta primary zip" href="https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip"><svg class="i" aria-hidden="true"><use href="#download"/></svg>下载离线包</a>
+            <a class="cta secondary try" href="games/mossmere/index.html?play=1" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#play"/></svg><span>试玩 Mossmere</span></a>
+            <a class="cta secondary browse" href="#library" hidden><svg class="i" aria-hidden="true"><use href="#grid"/></svg>浏览目录</a>
+          </div>
+          <p class="spec">Mossmere 4.5 英文无声版 <span>·</span> 其余 41 款需联网</p>
+        </div>
+        <div class="gallery-tools" role="group" aria-label="Mossmere 游戏画面">
+          <button id="expand" type="button" aria-label="放大游戏画面" aria-haspopup="dialog">
+            <svg class="i" aria-hidden="true"><use href="#max"/></svg><span class="caption" aria-live="polite">Mossmere · 山谷月夜</span>
+          </button>
+          <button class="round previous" type="button" aria-label="上一张"><svg class="i" aria-hidden="true"><use href="#back"/></svg></button>
+          <button class="round following" type="button" aria-label="下一张"><svg class="i" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap shelf" id="library" aria-labelledby="library-title">
+      <div class="shelf-heading">
+        <h2 id="library-title">游戏目录 <span class="number" aria-live="polite" aria-atomic="true"><span id="count">42</span> 款</span></h2>
+        <label class="search">
+          <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+          <input id="query" type="search" placeholder="搜索游戏、类型或作者" aria-label="搜索游戏、类型或作者" aria-controls="games" autocomplete="off" spellcheck="false">
+          <kbd>/</kbd>
+        </label>
+      </div>
       <div id="filters" role="group" aria-label="游戏分类"></div>
-    </div>
-    <section id="games" aria-label="游戏列表"></section>
-    <p id="empty" hidden>没有匹配的游戏，换个词试试</p>
-    <noscript>请开启浏览器的 JavaScript 来查看游戏目录。</noscript>
+      <div id="games"></div>
+      <div id="empty" hidden><p>没有匹配的游戏</p><button type="button" id="reset">清除搜索和筛选</button></div>
+      <noscript>请开启 JavaScript 查看目录，也可以直接点击上方按钮进入 Mossmere。</noscript>
+    </section>
   </main>
 
-  <footer>
-    <p>条目参考 <a href="https://fucheng830.github.io/astra-games/" target="_blank" rel="noopener noreferrer">Astra 可玩游戏库</a> · 封面为原创示意图</p>
-    <p>游戏版权归各自作者所有 · <a href="https://github.com/mangooding/astra-games-offline" target="_blank" rel="noopener noreferrer">GitHub 项目</a> · <a href="games/mossmere/third-party-notices.txt">第三方许可</a></p>
+  <footer class="wrap">
+    <p>条目参考 <a href="https://fucheng830.github.io/astra-games/" target="_blank" rel="noopener noreferrer">Astra 可玩游戏库</a>，游戏版权归各自作者所有。<br>《Mossmere》由 Ethan Mollick 创作，卡片封面为原创插图。</p>
+    <div><a href="games/mossmere/third-party-notices.txt">第三方许可</a><a href="#top">回到顶部 ↑</a></div>
   </footer>
 
   <template id="card">
     <article>
-      <div class="cover">
-        <span class="badge" hidden>官方托管</span>
+      <div class="cover"><span class="badge" hidden>官方托管</span></div>
+      <div class="details">
+        <h3 class="title"></h3>
+        <p class="description"></p>
+        <div class="meta"><span class="category"></span><a class="play" target="_blank" rel="noopener noreferrer"></a></div>
+        <div class="credit" hidden></div>
       </div>
-      <h2><span class="icon" aria-hidden="true"></span> <span class="title"></span></h2>
-      <p class="description"></p>
-      <span class="category"></span>
-      <a class="play" target="_blank" rel="noopener noreferrer">▶ 直接开玩</a>
-      <p class="credit"><span class="host"></span></p>
     </article>
   </template>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <button type="button" class="round close" aria-label="关闭指南" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="guide-title">离线指南</h2>
+    <ol>
+      <li>下载并解压整个 ZIP 文件，保留文件夹结构。</li>
+      <li>用浏览器打开最外层的 <code>index.html</code>，即可离线浏览和搜索全部 42 款游戏。</li>
+      <li>选择「离线可玩」，点击《Mossmere》进入城镇。其他 41 款游戏需联网访问原站。</li>
+    </ol>
+    <h3>Mossmere 操作</h3>
+    <dl>
+      <div><dt>暂停或继续</dt><dd><kbd>空格</kbd></dd></div>
+      <div><dt>切换时间流速</dt><dd><kbd>1</kbd> – <kbd>4</kbd></dd></div>
+      <div><dt>打开图鉴</dt><dd><kbd>O</kbd></dd></div>
+      <div><dt>隐藏或显示界面</dt><dd><kbd>H</kbd></dd></div>
+    </dl>
+    <p>推荐使用支持 WebGL 2 的桌面浏览器。换设备前，在游戏内通过 Settings → Move a town → Save to file 导出存档。</p>
+    <a class="cta primary zip" href="https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip"><svg class="i" aria-hidden="true"><use href="#download"/></svg>下载离线包</a>
+  </dialog>
+  <dialog id="gallery" aria-label="游戏画面大图">
+    <img alt="" id="large-image">
+    <div class="bar">
+      <span class="caption" aria-live="polite"></span>
+      <button type="button" class="round previous" aria-label="上一张"><svg class="i" aria-hidden="true"><use href="#back"/></svg></button>
+      <button type="button" class="round following" aria-label="下一张"><svg class="i" aria-hidden="true"><use href="#next"/></svg></button>
+      <button type="button" class="round close" aria-label="关闭大图" autofocus><svg class="i" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+  </dialog>
 </body>
 </html>

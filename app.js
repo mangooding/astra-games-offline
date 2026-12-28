@@ -10,10 +10,7 @@
   const empty = document.querySelector('#empty');
   let selected = categories[0];
 
-  document.querySelector('#total').textContent = games.length;
-  const offlineCount = games.filter(game => game.local).length;
-  document.querySelector('#offline').textContent = offlineCount;
-  document.querySelector('#online').textContent = games.length - offlineCount;
+  const offline = location.protocol === 'file:';
 
   function creditLink(row, url, label, title) {
     const link = document.createElement('a');
@@ -22,7 +19,9 @@
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.setAttribute('aria-label', title + ' · ' + label);
-    row.append(' · ', link);
+    if (row.childNodes.length) row.append(' · ');
+    row.append(link);
+    row.hidden = false;
   }
 
   function makeCard(game, index) {
@@ -32,17 +31,15 @@
     card.classList.toggle('local', Boolean(game.local));
     badge.hidden = !game.local && game.category !== '官方托管';
     if (game.local) badge.textContent = localFilter;
-    card.querySelector('.icon').textContent = game.icon;
     card.querySelector('.title').textContent = game.title;
     card.querySelector('.description').textContent = game.description;
     card.querySelector('.category').textContent = game.category;
 
     const play = card.querySelector('.play');
     play.href = game.local || game.url;
-    play.textContent = game.local ? '▶ 离线开玩' : '前往原站 ↗';
+    play.textContent = game.local ? (offline ? '离线开玩' : '立即试玩') : '前往原站';
     play.setAttribute('aria-label', play.textContent + ' ' + game.title + '（新标签页）');
     const credit = card.querySelector('.credit');
-    card.querySelector('.host').textContent = game.local ? 'v4.5 无声版' : '需联网';
     if (game.local) creditLink(credit, game.url, '在线原站', game.title);
     if (game.source) creditLink(credit, game.source, game.local ? '开源代码' : '来源帖', game.title);
     return card;
@@ -90,6 +87,11 @@
   }
 
   query.addEventListener('input', filterGames);
+  document.querySelector('#reset').addEventListener('click', () => {
+    query.value = '';
+    filters.firstElementChild.click();
+    query.focus();
+  });
   window.addEventListener('pageshow', filterGames);
   filterGames();
 })();

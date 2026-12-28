@@ -1,12 +1,16 @@
-# Astra 游戏库 · 离线目录
+# Astra 游戏库
 
-**42 款可离线检索，1 款可断网游玩，41 款提供原站链接。** 目录和插图都在本地。点击「离线可玩」即可筛出随包提供的游戏。
+**[项目主页](https://mangooding.github.io/astra-games-offline/)　·　[试玩 Mossmere](https://mangooding.github.io/astra-games-offline/games/mossmere/index.html?play=1)　·　[下载离线包](https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip)**
+
+按名称、类型或作者搜索 42 款网页游戏。下载后可离线浏览全部条目，断网游玩《Mossmere》。其余 41 款提供原站链接，游玩时需要联网。
+
+[![Astra 游戏库首页，展示 Mossmere 的月夜山谷和游戏目录](assets/preview.jpg)](https://mangooding.github.io/astra-games-offline/)
 
 ## 开始玩
 
 1. [下载 ZIP](https://github.com/mangooding/astra-games-offline/archive/refs/heads/main.zip)，把整个文件夹解压到电脑上。
 2. 用浏览器打开最外层的 `index.html`。浏览目录不需要安装依赖或启动服务器。
-3. 选择《Mossmere》的「离线开玩」。其他卡片的「前往原站」会在新标签页访问各自的网站。
+3. 点击「离线玩 Mossmere」进入城镇，或按 `/` 聚焦搜索框。其他卡片的「前往原站」会在新标签页访问各自的网站。
 
 ### Mossmere · A Living Miniature
 
@@ -26,6 +30,7 @@
 - 条目和外链参考 [Astra 可玩游戏库](https://fucheng830.github.io/astra-games/)。游戏名称归各自权利人所有。41 款外链游戏不在本仓库分发，链接的可用性由原站决定。
 - 本项目的目录代码、原创 SVG 封面和构建工具采用 [MIT 许可](LICENSE)。封面是示意图。原站游戏截图未随包分发。
 - [Mossmere 上游源码](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91) © 2026 Ethan Mollick，按[原始 MIT 许可](games/mossmere/LICENSE)分发。离线构建去掉了音乐、音效和相应的播放控件。游戏内嵌的 Three.js、Lucide 和字体等保留[各自的许可声明](games/mossmere/third-party-notices.txt)。
+- 首页月夜、雪景图片来自上游的 [Mossmere 图鉴](https://github.com/emollick/mossmere/tree/2215ef62de5fed48ce6cb1f99674911d54a13d91/public/moments)。春日集市截图取自本项目的离线版。
 
 ## 维护和构建
 
